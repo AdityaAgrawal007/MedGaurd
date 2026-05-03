@@ -28,7 +28,7 @@ export const AI_bot = () => {
 
         const user_input_json = JSON.stringify(user_input);
 
-        fetch('http://127.0.0.1:5001', {
+        fetch('http://127.0.0.1:5001/', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -38,9 +38,16 @@ export const AI_bot = () => {
             .then(res => res.json())
             .then(data => {
                 console.log("AI_Server_response: ", data);
-                setResponse(data.response);  // Store response
+                if (data.error) {
+                    setResponse(`Error: ${data.error}`);
+                } else {
+                    setResponse(data.response || '');
+                }
             })
-            .catch((err) => console.error("Error: ", err));
+            .catch((err) => {
+                console.error("Error: ", err);
+                setResponse(`Request failed: ${err.message}`);
+            });
     }
 
     return (
